@@ -2,7 +2,7 @@
 
 Badges for the [AIOStreams](https://github.com/Viren070/AIOStreams) app that tell you which version to pick, instead of only listing what is in it.
 
-![The six levels, from Best with five bars to Avoid with none](docs/levels.png)
+![The six levels, from Best with five bars to Avoid with none, and Unknown](docs/levels.png)
 
 Every version gets one level. The bars work like a phone's signal: five for the best picture, none for a version to avoid.
 
