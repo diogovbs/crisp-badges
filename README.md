@@ -69,6 +69,7 @@ Solid orange means a poor or wrong file. An orange outline is something to know 
 | EXTRAS | A sample, a trailer or a bonus disc, not the film or episode itself. |
 | DUBBED | The name says the audio is dubbed. Not shown when the name also mentions the original audio. |
 | LOW BITRATE | A small file for its resolution, so the picture may look blocky or soft. Needs [one extra rule](#low-bitrate-warning). |
+| P2P | A direct torrent, not played through a debrid service. Other people in the torrent can see your IP address unless you use a VPN. |
 | HARDSUB | Subtitles are part of the picture and can't be turned off. |
 | 3D | Shows two pictures side by side, or one above the other, on a normal screen. |
 | UPSCALED | A smaller picture that was enlarged, often with AI. |
@@ -96,7 +97,7 @@ It marks 4K under 8 Mbps, 1080p HEVC or AV1 under 2.5 Mbps, and other 1080p unde
 - **Season pack:** the name is for a whole season, not one episode.
 - **Editions:** IMAX, Open Matte, Director's Cut, Final Cut, Extended, Unrated, Uncut, Theatrical, Ultimate, Special, Collector's, Anniversary, Criterion, Remastered and black-and-white versions (`B&W`).
 - **Audio language:** 49 languages, one badge for each one in the file. No badge means AIOStreams found no language.
-- **Services:** 18 debrid, Usenet and torrent services.
+- **Services:** 18 debrid, Usenet and torrent services. `USENET` also shows next to a service such as TorBox when the file comes from Usenet.
 - **Sources:** 56 indexers and addons.
 
 Each kind has its own colour: gold for picture, blue for HDR, green for sound, pink for language, lilac for editions and season packs, and orange for warnings. Services are solid grey and sources have an outline.
@@ -108,6 +109,7 @@ Each kind has its own colour: gold for picture, blue for HDR, green for sound, p
 - `LATINO` only shows when the file says so. Otherwise it is `ES`.
 - A file with many languages gets many badges, and a few files list more than ten.
 - `MULTI` and `DUAL` mean the file says it has several languages, or two, without naming them all. `FR` `MULTI` is French and others.
+- `P2P`, and `USENET` next to a service, need an AIOStreams app from 31 December 2026 or later. Older ones leave them out.
 - HEVC and H.264 are left out to keep the line short.
 
 ## Change it

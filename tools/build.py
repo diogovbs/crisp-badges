@@ -256,7 +256,7 @@ EDITIONS = [
     ("CRITERION", r"\bcriterion\b", "filename"),
     ("REMASTERED", r"^Remastered$", "editions"),
 ]
-COMPACT = {"verdict", "picture", "hdr", "audio", "language", "warning", "codec", "bitrate"}
+COMPACT = {"verdict", "picture", "hdr", "audio", "language", "warning", "codec", "bitrate", "p2p"}
 RELATED = {"PT": "PT-BR", "PT-BR": "PT", "ES": "LATINO", "LATINO": "ES"}
 YEAR = r"(?:19|20)\d{2}\b"
 DETAILS = rf"(?:{YEAR}|\bS\d{{2}}|\b\d{{3,4}}p\b).*"
@@ -272,6 +272,7 @@ EXTRAS = (
     r"|\bbonus[ ._-]dis[ck]\b"
 )
 LOW = r"^Crisp Low Bitrate$"
+USENET = r"(?<![\s\S])(?:stremio-)?usenet(?! (?:easynews|nzbdav|altmount|stremthru_newz)(?!\S))(?!\S)"
 # For names without a resolution. Releases in HD say so, and x265, 10-bit and FLAC files are often HD without saying it.
 DISC = r"\bcomplete[ ._-](?:\w+[ ._-])?blu-?ray\b|\bBD[ ._-]?(?:untouched|25|50)\b"
 LOW_RES = (
@@ -351,6 +352,8 @@ def rules(preferred=()):
     yield rule("Warning: Dolby Vision only", only, video + ["filename"], "hdr", warning("warn-dv-only", "DV ONLY"), ORANGE)
     yield rule("Warning: AV1", r"^AV1$", ["encode"], "codec", warning("warn-av1", "AV1"), ORANGE)
 
+    yield rule("Warning: Direct torrent", r"^p2p$", ["type"], "p2p", warning("warn-p2p", "P2P"), ORANGE)
+
     # Badges can't see the size. This needs the rule from the README in AIOStreams.
     yield rule("Warning: Low bitrate", LOW, ["rseMatched"], "bitrate", warning("warn-low-bitrate", "LOW BITRATE"), ORANGE)
 
@@ -419,7 +422,11 @@ def rules(preferred=()):
     best = {"label": "SeaDex Best", "group": "source", "name": "SEADEX BEST", "logo": "seadex"}
     yield rule("SeaDex Best", r"^SeaDex Best$", ["seadex"], "seadex", brand(best), LILAC)
 
-    for entry in json.loads((ROOT / "tools" / "sources.json").read_text(encoding="utf-8")):
+    entries = json.loads((ROOT / "tools" / "sources.json").read_text(encoding="utf-8"))
+    # Services that also do torrents don't say which one it is. The start is written without ^, as above.
+    usenet = next(entry for entry in entries if entry["label"] == "Usenet")
+    yield rule("Usenet", USENET, ["type", "service"], "type", brand(usenet), "#C3C9D6")
+    for entry in entries:
         yield rule(entry["label"], entry["match"], entry["fields"], entry["group"], brand(entry), "#C3C9D6")
 
 

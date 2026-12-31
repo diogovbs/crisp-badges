@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.1.0
+
+- A `P2P` warning for direct torrents, also in the compact pack.
+- `USENET` now shows next to services that do both torrents and Usenet, such as TorBox, when the file comes from Usenet.
+
 ## 1.0.0
 
 First public version.
